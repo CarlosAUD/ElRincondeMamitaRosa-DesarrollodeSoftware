@@ -1,25 +1,23 @@
 package com.uisrael.TareaSemana_RinconMamita.infraestructura.persistencia.jpa;
 
 import java.io.Serializable;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
 @Entity
 @Table(name = "roles")
 public class Rol implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-	private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_rol")
+    private Long idRol;
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int idRol;
-	private String nombreRol;
-	private String descripcion;
+    @Column(name = "nombre_rol", nullable = false, unique = true, length = 50)
+    private String nombreRol;
 
+    @Column(nullable = false)
+    private String descripcion;
 }

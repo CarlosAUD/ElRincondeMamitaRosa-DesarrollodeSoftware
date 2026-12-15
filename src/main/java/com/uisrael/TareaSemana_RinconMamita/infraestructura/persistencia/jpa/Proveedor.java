@@ -1,27 +1,29 @@
 package com.uisrael.TareaSemana_RinconMamita.infraestructura.persistencia.jpa;
 
 import java.io.Serializable;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
 @Entity
 @Table(name = "proveedores")
 public class Proveedor implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-	private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_proveedor")
+    private Long idProveedor;
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int idProveedor;
-	private String razonSocial;
-	private String ruc;
-	private String telefono;
-	private String correoContacto;
+    @Column(name = "razon_social", nullable = false, length = 120)
+    private String razonSocial;
 
+    @Column(nullable = false, unique = true, length = 13)
+    private String ruc;
+
+    @Column(length = 20)
+    private String telefono;
+
+    @Column(name = "correo_contacto", length = 100)
+    private String correoContacto;
 }

@@ -1,25 +1,28 @@
 package com.uisrael.TareaSemana_RinconMamita.infraestructura.persistencia.jpa;
 
 import java.io.Serializable;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
 @Entity
 @Table(name = "categorias_menu")
 public class CategoriaMenu implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-	private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_categoria")
+    private Long idCategoria;
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int idCategoria;
-	private String nombre;
-	private String areaPreparacion;
+    @Column(nullable = false, unique = true, length = 80)
+    private String nombre;
 
+    @Column(name = "area_preparacion", nullable = false, length = 40)
+    private String areaPreparacion;
+
+    @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL)
+    private List<ProductoMenu> productos = new ArrayList<>();
 }
